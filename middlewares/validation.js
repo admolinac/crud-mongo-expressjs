@@ -1,4 +1,4 @@
-const { validationResult, param, body } = require('express-validator');
+const { validationResult, param, body, query } = require('express-validator');
 
 const validate = (validations) => async (req, res, next) => {
     await Promise.all(validations.map(validation => validation.run(req)));
@@ -13,6 +13,11 @@ const validate = (validations) => async (req, res, next) => {
     }
     next();
 };
+
+const getEventsByPaginationValidation = [
+    query('page').optional().isInt({ min: 1 }).withMessage('Page must be a positive integer'),
+    query('limit').optional().isInt({ min: 1 }).withMessage('Limit must be a positive integer')
+];
 
 const getEventByIdValidation = [
     param('id').isUUID().withMessage('Id must be a valid UUID')
@@ -105,4 +110,4 @@ const updateEventValidation = [
         .isString().withMessage("Attachment must be a string"),
 ];
 
-module.exports = { validate, createEventValidation, getEventByIdValidation, updateEventValidation };
+module.exports = { validate, createEventValidation, getEventByIdValidation, updateEventValidation, getEventsByPaginationValidation };
