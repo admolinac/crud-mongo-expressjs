@@ -3,12 +3,16 @@ require('dotenv').config();
 
 const express = require('express');
 const logger = require('./middlewares/logger');
+const connectToDatabase = require('./config/dbClient');
+
 const { validate, createEventValidation, getEventByIdValidation, updateEventValidation } = require('./validation');
 
 const app = express();
 const PORT = process.env.PORT || 3030;
 
 app.use(express.json());
+
+connectToDatabase();
 
 app.use(logger);
 
