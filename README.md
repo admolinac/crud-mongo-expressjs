@@ -1,9 +1,11 @@
 # Event API Documentation
 
+A RESTful API for managing financial events built with Node.js, Express, and MongoDB.
+
 ## DEMO videos
 
 ```
-https://drive.google.com/drive/folders/1dMutB0oNZ-2SsjPODZequSgRvCCHpGn4?usp=sharing
+https://drive.google.com/drive/folders/1SF6rEoC13DICRA06ba6FiW2UFnNZGGjG?usp=sharing
 ```
 
 ## Base URL
@@ -20,15 +22,15 @@ http://localhost:3030
 `GET /health`
 
 **Descripción:**
-Verifica que el servicio esté funcionando correctamente.
+Verifica que el servicio y la base de datos estén funcionando correctamente.
 
 **Response:**
 
 ```json
 {
   "status": "OK",
-  "message": "Service is healthy!",
-  "time": 123.456
+  "uptime": 123.456,
+  "dbStatus": "Connected"
 }
 ```
 
@@ -39,7 +41,7 @@ Verifica que el servicio esté funcionando correctamente.
 ### Obtener todos los eventos
 
 **Endpoint:**
-`GET /api/events`
+`GET /api/v1/events`
 
 **Query Parameters (opcional):**
 
@@ -49,8 +51,8 @@ Verifica que el servicio esté funcionando correctamente.
 **Ejemplos:**
 
 ```
-GET /api/events
-GET /api/events?page=2&limit=5
+GET /api/v1/events
+GET /api/v1/events?page=2&limit=5
 ```
 
 **Response (sin paginación):**
@@ -58,7 +60,7 @@ GET /api/events?page=2&limit=5
 ```json
 {
   "code": "OK",
-  "message": "Events retrieved successfully",
+  "message": "Events are available",
   "data": [
     {
       "id": "a6b2d36f-6d2e-48f2-9f3a-12d9b6d0c7a1",
@@ -78,7 +80,7 @@ GET /api/events?page=2&limit=5
 ```json
 {
   "code": "OK",
-  "message": "Events retrieved successfully in pagination",
+  "message": "Events are available",
   "data": [ ...paginated events... ],
   "pagination": {
     "page": 1,
@@ -93,7 +95,7 @@ GET /api/events?page=2&limit=5
 ### Obtener un evento por ID
 
 **Endpoint:**
-`GET /api/events/:id`
+`GET /api/v1/events/:id`
 
 **Path Parameters:**
 
@@ -102,7 +104,7 @@ GET /api/events?page=2&limit=5
 **Ejemplo:**
 
 ```
-GET /api/events/a6b2d36f-6d2e-48f2-9f3a-12d9b6d0c7a1
+GET /api/v1/events/a6b2d36f-6d2e-48f2-9f3a-12d9b6d0c7a1
 ```
 
 **Response:**
@@ -128,7 +130,7 @@ GET /api/events/a6b2d36f-6d2e-48f2-9f3a-12d9b6d0c7a1
 ### Crear un evento
 
 **Endpoint:**
-`POST /api/events`
+`POST /api/v1/events`
 
 **Body Parameters:**
 
@@ -177,7 +179,7 @@ GET /api/events/a6b2d36f-6d2e-48f2-9f3a-12d9b6d0c7a1
 ### Actualizar un evento
 
 **Endpoint:**
-`PUT /api/events/:id`
+`PUT /api/v1/events/:id`
 
 **Path Parameters:**
 
@@ -218,7 +220,7 @@ Se pueden enviar solo los campos a actualizar (mismos que en `POST`).
 ### Eliminar un evento
 
 **Endpoint:**
-`DELETE /api/events/:id`
+`DELETE /api/v1/events/:id`
 
 **Path Parameters:**
 
